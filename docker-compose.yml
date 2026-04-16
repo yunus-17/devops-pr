@@ -1,0 +1,211 @@
+# ============================================================
+# Docker Compose Configuration
+# ============================================================
+# Orchestrates multi-container application with three services:
+# 1. Frontend - Nginx serving static HTML
+# 2. Backend - Node.js Express API
+# 3. Database - MySQL database server
+#
+# Services communicate via internal Docker network using service names
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ============================================================
+  # Frontend Service - Nginx Web Server
+  # ============================================================
+  frontend:
+    # Build the frontend Dockerfile from frontend directory
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    
+    # Service name for internal networking
+    container_name: app-frontend
+    
+    # Port mapping: external:internal
+    # Access frontend at http://localhost:3000
+    ports:
+      - "3000:80"
+    
+    # Networking configuration
+    networks:
+      - app-network
+    
+    # Connects depends on backend and database being healthy before starting
+    depends_on:
+      backend:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Environment variables
+    environment:
+      - NODE_ENV=production
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # ============================================================
+  # Backend Service - Node.js Express API
+  # ============================================================
+  backend:
+    # Build the backend Dockerfile from backend directory
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    
+    # Service name for internal networking
+    container_name: app-backend
+    
+    # Port mapping: external:internal
+    # Access backend at http://localhost:5000
+    ports:
+      - "5000:5000"
+    
+    # Networking configuration
+    networks:
+      - app-network
+    
+    # Volume mounts for persistence and development
+    volumes: []
+      # Mount backend source code for development (optional)
+      # Uncomment for hot-reloading during development
+      # - ./backend:/app
+      # - /app/node_modules
+    
+    # Connects depends on database being healthy
+    depends_on:
+      db:
+        condition: service_healthy
+    
+    # Environment variables for backend configuration
+    # These are loaded from the .env file
+    env_file:
+      - .env
+    
+    # Override environment variables if needed
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD:-rootpassword}
+      - DB_NAME=${DB_NAME:-testdb}
+    
+    # Restart policy: restart unless manually stopped
+    restart: unless-stopped
+    
+    # Resource limits to prevent resource exhaustion
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ============================================================
+  # Database Service - MySQL Server
+  # ============================================================
+  db:
+    # Use official MySQL image, version 8.0
+    image: mysql:8.0
+    
+    # Service name for internal networking
+    container_name: app-database
+    
+    # Port mapping: external:internal
+    # Access database at localhost:3307
+    ports:
+      - "3307:3306"
+    
+    # Networking configuration
+    networks:
+      - app-network
+    
+    # Environment variables for MySQL configuration
+    environment:
+      # MySQL root password (loaded from .env file)
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-rootpassword}
+      # Database to create on startup
+      MYSQL_DATABASE: ${DB_NAME:-testdb}
+      # MySQL server configuration
+      MYSQL_ROOT_HOST: '%'
+    
+    # Volume mounts
+    volumes:
+      # Mount initialization script
+      # This script runs automatically when container starts
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      
+      # Persistent volume for database data
+      # Ensures data remains after container stops
+      - mysql-volume:/var/lib/mysql
+      
+      # MySQL configuration file (optional)
+      # - ./database/my.cnf:/etc/mysql/my.cnf:ro
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    
+    # Health check - verifies MySQL is accepting connections
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# ============================================================
+# Networks
+# ============================================================
+networks:
+  app-network:
+    driver: bridge
+
+# ============================================================
+# Volumes
+# ============================================================
+volumes:
+  mysql-volume:
+    driver: local

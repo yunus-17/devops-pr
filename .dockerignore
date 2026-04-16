@@ -1,0 +1,107 @@
+# ============================================================
+# Docker Build Ignore File
+# ============================================================
+# Specifies files/directories to exclude from Docker build context
+# Reduces image size and build time by ignoring unnecessary files
+# ============================================================
+
+# ============================================================
+# Version Control
+# ============================================================
+.git
+.gitignore
+.gitattributes
+.github
+
+# ============================================================
+# Documentation
+# ============================================================
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+*.md
+
+# ============================================================
+# IDE and Editor Configuration
+# ============================================================
+.vscode
+.idea
+.sublime-project
+.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Node.js
+# ============================================================
+node_modules
+npm-debug.log
+npm-error.log
+yarn-error.log
+package-lock.json
+yarn.lock
+dist
+build
+
+# ============================================================
+# Environment Files (don't include secrets in images)
+# ============================================================
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# ============================================================
+# Build Artifacts
+# ============================================================
+*.log
+temp
+tmp
+cache
+.cache
+
+# ============================================================
+# OS Files
+# ============================================================
+.DS_Store
+Thumbs.db
+*.exe
+*.dll
+
+# ============================================================
+# CI/CD Configuration
+# ============================================================
+.travis.yml
+.gitlab-ci.yml
+Jenkinsfile
+.circleci
+azure-pipelines.yml
+
+# ============================================================
+# Docker Files (don't package them again)
+# ============================================================
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ============================================================
+# Test Files and Coverage
+# ============================================================
+test
+tests
+__tests__
+coverage
+.nyc_output
+.mocha_output
+
+# ============================================================
+# Application Specific
+# ============================================================
+*.pid
+*.seed
+.env.local
+.env.*.local
