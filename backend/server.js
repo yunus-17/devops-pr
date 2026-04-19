@@ -74,6 +74,134 @@ app.get('/users', async (req, res) => {
 });
 
 /**
+ * Add New User Route
+ * Creates a new user in the database
+ * Expects JSON: { "name": "User Name" }
+ */
+app.post('/users', async (req, res) => {
+  try {
+    const { name } = req.body;
+
+    // Validate input
+    if (!name || typeof name !== 'string' || name.trim() === '') {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Invalid input. Name is required and must be a non-empty string.'
+      });
+    }
+
+    // Insert user into database
+    const [result] = await db.execute(
+      'INSERT INTO users (name) VALUES (?)',
+      [name.trim()]
+    );
+
+    console.log(`✓ User added: ${name} (ID: ${result.insertId})`);
+
+    res.status(201).json({
+      status: 'success',
+      message: 'User added successfully',
+      data: {
+        id: result.insertId,
+        name: name.trim()
+      },
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error('Error adding user:', error.message);
+    res.status(500).json({
+      status: 'error',
+      message: 'Failed to add user',
+      error: error.message
+    });
+  }
+});
+
+/**
+ * Delete User Route
+ * Deletes a user by ID
+ * URL parameter: id (user ID)
+ */
+app.delete('/users/:id', async (req, res) => {
+  try {
+    const userId = req.params.id;
+
+    // Validate input
+    if (!userId || isNaN(userId) || parseInt(userId) <= 0) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Invalid user ID. Must be a positive number.'
+      });
+    }
+
+    // Check if user exists
+    const [existingUser] = await db.execute(
+      'SELECT id, name FROM users WHERE id = ?',
+      [userId]
+    );
+
+    if (existingUser.length === 0) {
+      return res.status(404).json({
+        status: 'error',
+        message: `User with ID ${userId} not found`
+      });
+    }
+
+    // Delete user from database
+    const [result] = await db.execute(
+      'DELETE FROM users WHERE id = ?',
+      [userId]
+    );
+
+    console.log(`✓ User deleted: ${existingUser[0].name} (ID: ${userId})`);
+
+    res.status(200).json({
+      status: 'success',
+      message: 'User deleted successfully',
+      data: {
+        id: userId,
+        name: existingUser[0].name
+      },
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error('Error deleting user:', error.message);
+    res.status(500).json({
+      status: 'error',
+      message: 'Failed to delete user',
+      error: error.message
+    });
+  }
+});
+
+/**
+ * Status Endpoint
+ * Returns backend and database connection status
+ */
+app.get('/status', async (req, res) => {
+  try {
+    // Test database connection
+    const [result] = await db.execute('SELECT 1');
+    const databaseStatus = result ? 'connected' : 'disconnected';
+
+    res.status(200).json({
+      backend: 'running',
+      database: databaseStatus,
+      timestamp: new Date().toISOString(),
+      uptime: process.uptime()
+    });
+  } catch (error) {
+    console.error('Error checking status:', error.message);
+    res.status(500).json({
+      backend: 'running',
+      database: 'disconnected',
+      error: error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
+/**
  * Health Check Endpoint for Docker/Kubernetes
  * Returns service health status
  */

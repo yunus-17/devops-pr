@@ -222,6 +222,268 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        /* Form Styles */
+        .form-section {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #5568d3;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-secondary {
+            background: #764ba2;
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #653a8f;
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #dc2626;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-danger:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-refresh {
+            background: #10b981;
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .btn-refresh:hover:not(:disabled) {
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-refresh:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Message Styles */
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+            font-size: 14px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #ef4444;
+            font-size: 14px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .warning-message {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #f59e0b;
+            font-size: 14px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* User Item with Delete Button */
+        .user-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .user-id {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: 10px;
+        }
+
+        /* Status Indicators */
+        .status-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-loading {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .badge-indicator.online {
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        .badge-indicator.offline {
+            background: #ef4444;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
     </style>
 </head>
 <body>
@@ -232,9 +494,15 @@
             <div id="frontendStatus" class="status">✓ Frontend Running</div>
         </header>
 
-        <!-- System Information -->
+        <!-- System Status Section with Live Indicators -->
         <section>
             <h2>📊 System Status</h2>
+            <div id="statusBadges" class="status-badges">
+                <div class="badge badge-loading">
+                    <span class="spinner" style="width: 12px; height: 12px; margin-right: 4px;"></span>
+                    Checking...
+                </div>
+            </div>
             <div class="info-grid">
                 <div class="info-box">
                     <p>Frontend</p>
@@ -259,9 +527,35 @@
             </div>
         </section>
 
+        <!-- Add User Form Section -->
+        <section>
+            <h2>➕ Add New User</h2>
+            <div class="form-section">
+                <div id="formMessage"></div>
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="userNameInput" 
+                        placeholder="Enter user name..." 
+                        maxlength="100"
+                    />
+                    <button class="btn btn-primary" id="addUserBtn" onclick="addUser()">
+                        <span>➕ Add User</span>
+                    </button>
+                </div>
+                <small style="color: #666;">Enter a name and click "Add User" to create a new user.</small>
+            </div>
+        </section>
+
         <!-- Users Data Section -->
         <section>
             <h2>👥 Database Users</h2>
+            <div class="action-buttons">
+                <button class="btn btn-refresh" id="refreshBtn" onclick="refreshUsers()">
+                    🔄 Refresh Users
+                </button>
+                <span id="userCount" style="align-self: center; font-size: 12px; color: #666;"></span>
+            </div>
             <div class="users-list">
                 <div id="usersContent">
                     <div class="loading">
@@ -283,6 +577,7 @@
          * Frontend Application Script
          * Handles API communication with backend service
          * Fetches and displays backend status and user data
+         * Provides add/delete user functionality
          */
 
         // Configuration
@@ -290,19 +585,26 @@
         const BACKEND_HEALTH_CHECK = `${API_BASE_URL}/health`;
         const BACKEND_ROOT = `${API_BASE_URL}/`;
         const USERS_API = `${API_BASE_URL}/users`;
+        const STATUS_API = `${API_BASE_URL}/status`;
+
+        // Global state
+        let isLoading = false;
+        let backendStatus = { backend: 'unknown', database: 'unknown' };
 
         /**
-         * Fetch data from backend and display frontend timestamp
+         * Initialize app on page load
          */
         async function initializeApp() {
-            // Display current frontend time
             updateFrontendTime();
-
-            // Fetch backend status
+            await fetchStatus();
             await fetchBackendStatus();
-
-            // Fetch and display users data
             await fetchUsers();
+
+            // Set up periodic refresh
+            setInterval(async () => {
+                await fetchStatus();
+                await fetchBackendStatus();
+            }, 15000); // Refresh every 15 seconds
         }
 
         /**
@@ -315,15 +617,58 @@
         }
 
         /**
-         * Fetch backend health check and display status
+         * Fetch system status from backend
+         */
+        async function fetchStatus() {
+            try {
+                const response = await fetch(STATUS_API, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    backendStatus = data;
+                    updateStatusBadges();
+                } else {
+                    backendStatus = { backend: 'error', database: 'error' };
+                    updateStatusBadges();
+                }
+            } catch (error) {
+                console.error('Error fetching status:', error);
+                backendStatus = { backend: 'error', database: 'error' };
+                updateStatusBadges();
+            }
+        }
+
+        /**
+         * Update status badge indicators
+         */
+        function updateStatusBadges() {
+            const backendHealthy = backendStatus.backend === 'running';
+            const databaseHealthy = backendStatus.database === 'connected';
+
+            const badgeHTML = `
+                <div class="badge ${backendHealthy ? 'badge-success' : 'badge-error'}">
+                    <span class="badge-indicator ${backendHealthy ? 'online' : 'offline'}"></span>
+                    Backend: ${backendHealthy ? 'Online' : 'Offline'}
+                </div>
+                <div class="badge ${databaseHealthy ? 'badge-success' : 'badge-error'}">
+                    <span class="badge-indicator ${databaseHealthy ? 'online' : 'offline'}"></span>
+                    Database: ${databaseHealthy ? 'Connected' : 'Disconnected'}
+                </div>
+            `;
+            document.getElementById('statusBadges').innerHTML = badgeHTML;
+        }
+
+        /**
+         * Fetch backend root status
          */
         async function fetchBackendStatus() {
             try {
                 const response = await fetch(BACKEND_ROOT, {
                     method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    }
+                    headers: { 'Content-Type': 'application/json' }
                 });
 
                 if (response.ok) {
@@ -348,7 +693,6 @@
 
         /**
          * Display backend status information
-         * @param {Object} data - Backend response data
          */
         function displayBackendStatus(data) {
             const statusHTML = `
@@ -383,27 +727,169 @@
         }
 
         /**
-         * Display users in the UI
-         * @param {Array} users - Array of user objects
-         * @param {Number} count - Total number of users
+         * Refresh users list
          */
-        function displayUsers(users, count) {
-            if (!users || users.length === 0) {
-                document.getElementById('usersContent').innerHTML = `
-                    <div class="error-message">
-                        ⚠️ No users found in database. Please check the database initialization.
-                    </div>
-                `;
+        async function refreshUsers() {
+            const btn = document.getElementById('refreshBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner" style="width: 14px; height: 14px; margin-right: 4px;"></span> Refreshing...';
+            
+            await fetchUsers();
+            
+            btn.disabled = false;
+            btn.innerHTML = '🔄 Refresh Users';
+        }
+
+        /**
+         * Add a new user
+         */
+        async function addUser() {
+            const nameInput = document.getElementById('userNameInput');
+            const name = nameInput.value.trim();
+            const btn = document.getElementById('addUserBtn');
+            const messageDiv = document.getElementById('formMessage');
+
+            // Clear previous message
+            messageDiv.innerHTML = '';
+
+            if (!name) {
+                messageDiv.innerHTML = '<div class="warning-message">⚠️ Please enter a user name.</div>';
+                nameInput.focus();
                 return;
             }
 
-            let usersHTML = `<div class="users-count">Total Users: ${count}</div>`;
+            if (name.length > 100) {
+                messageDiv.innerHTML = '<div class="warning-message">⚠️ User name must be less than 100 characters.</div>';
+                return;
+            }
 
+            // Disable button and show loading state
+            btn.disabled = true;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner" style="width: 14px; height: 14px; margin-right: 4px;"></span> Adding...';
+
+            try {
+                const response = await fetch(USERS_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.innerHTML = `<div class="success-message">✅ User "${name}" added successfully!</div>`;
+                    nameInput.value = '';
+                    await fetchUsers();
+                    
+                    // Clear message after 3 seconds
+                    setTimeout(() => {
+                        messageDiv.innerHTML = '';
+                    }, 3000);
+                } else {
+                    messageDiv.innerHTML = `<div class="error-message">❌ ${data.message || 'Failed to add user'}</div>`;
+                }
+            } catch (error) {
+                console.error('Error adding user:', error);
+                messageDiv.innerHTML = '<div class="error-message">❌ Error adding user. Backend may not be accessible.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        /**
+         * Delete a user
+         */
+        async function deleteUser(userId, userName) {
+            if (!confirm(`Are you sure you want to delete "${userName}"?`)) {
+                return;
+            }
+
+            const deleteBtn = document.querySelector(`button[data-user-id="${userId}"]`);
+            const originalText = deleteBtn.innerHTML;
+            deleteBtn.disabled = true;
+            deleteBtn.innerHTML = '<span class="spinner" style="width: 12px; height: 12px; margin-right: 2px;"></span> Deleting...';
+
+            try {
+                const response = await fetch(`${USERS_API}/${userId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification(`✅ User "${userName}" deleted successfully!`, 'success');
+                    await fetchUsers();
+                } else {
+                    showNotification(`❌ ${data.message || 'Failed to delete user'}`, 'error');
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                showNotification('❌ Error deleting user. Backend may not be accessible.', 'error');
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = originalText;
+            }
+        }
+
+        /**
+         * Show notification message
+         */
+        function showNotification(message, type) {
+            const messageClass = type === 'success' ? 'success-message' : 'error-message';
+            const notification = document.createElement('div');
+            notification.className = messageClass;
+            notification.innerHTML = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '9999';
+            notification.style.maxWidth = '300px';
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        /**
+         * Display users in the UI with delete buttons
+         */
+        function displayUsers(users, count) {
+            const userCountSpan = document.getElementById('userCount');
+            
+            if (!users || users.length === 0) {
+                document.getElementById('usersContent').innerHTML = `
+                    <div class="warning-message">
+                        ⚠️ No users found in database. Create one using the form above!
+                    </div>
+                `;
+                userCountSpan.textContent = 'Total: 0 users';
+                return;
+            }
+
+            userCountSpan.textContent = `Total: ${count} user${count === 1 ? '' : 's'}`;
+
+            let usersHTML = '';
             users.forEach(user => {
                 usersHTML += `
                     <div class="user-item">
-                        <span class="user-id">${user.id}</span>
-                        <span class="user-name">${user.name}</span>
+                        <div class="user-info">
+                            <span class="user-id">${user.id}</span>
+                            <span class="user-name">${escapeHtml(user.name)}</span>
+                        </div>
+                        <div class="user-actions">
+                            <button 
+                                class="btn btn-danger" 
+                                data-user-id="${user.id}"
+                                onclick="deleteUser(${user.id}, '${escapeHtml(user.name)}')"
+                            >
+                                🗑️ Delete
+                            </button>
+                        </div>
                     </div>
                 `;
             });
@@ -412,17 +898,27 @@
         }
 
         /**
+         * Escape HTML special characters to prevent XSS
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        /**
          * Initialize application when page loads
          */
         document.addEventListener('DOMContentLoaded', initializeApp);
 
         /**
-         * Refresh data every 30 seconds
+         * Allow Enter key to add user
          */
-        setInterval(() => {
-            fetchBackendStatus();
-            fetchUsers();
-        }, 30000);
+        document.getElementById('userNameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addUser();
+            }
+        });
     </script>
 </body>
 </html>
